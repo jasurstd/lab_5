@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a tour – XJ Travel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html"><span>XJ</span> Travel</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a class="current" href="booking.html">Booking</a>
+    </nav>
+  </header>
+
+  <main class="form-box">
+    <span class="kicker">Your boarding pass</span>
+    <h1>Book your tour</h1>
+    <!-- novalidate: browser popups are off, main.js shows my own error messages -->
+    <form id="booking-form" novalidate>
+      <label class="required" for="name">Full name</label>
+      <input type="text" id="name" name="name">
+
+      <label class="required" for="email">Email</label>
+      <input type="email" id="email" name="email">
+
+      <label class="required" for="tour">Tour</label>
+      <!-- option value = price per person, so JS can use it directly -->
+      <select id="tour" name="tour">
+        <option value="120">Uzbekistan – 120 USD</option>
+        <option value="180">Germany – 180 USD</option>
+        <option value="250">Switzerland – 250 USD</option>
+      </select>
+
+      <label class="required" for="people">Number of travellers (1–12)</label>
+      <input type="number" id="people" name="people" min="1" max="12" value="1">
+
+      <label class="required" for="date">Travel date</label>
+      <input type="date" id="date" name="date">
+
+      <!-- Filled in by main.js -->
+      <div id="total"></div>
+      <button class="btn" type="submit">Book now</button>
+    </form>
+    <!-- Error / success message shows up here -->
+    <div id="message" class="message" hidden></div>
+  </main>
+
+  <footer>© 2026 XJ Travel</footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XJ Travel – Bootstrap version</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <!-- Bootstrap first, my style.css after it so my colours win -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Bootstrap navbar replaces my hand-made header; the burger menu works on phones -->
+  <nav class="navbar navbar-expand-md navbar-dark bg-brand fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index-bootstrap.html"><span class="text-warning">XJ</span> Travel</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="menu">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="index-bootstrap.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="booking.html">Booking</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-bg text-white text-center py-5 px-3">
+    <span class="kicker">Three countries. One journey.</span>
+    <h1>Discover the world with <span>XJ</span> Travel</h1>
+    <p>Silk Road cities, fairy-tale castles and Alpine peaks.</p>
+    <p class="route"><span>🇺🇿</span><span>🇩🇪</span><span>🇨🇭</span></p>
+    <a class="btn btn-brand px-4" href="booking.html">Book your tour</a>
+  </section>
+  <ul class="perks">
+    <li>Groups of 5+ save 10%</li>
+    <li>Small groups, max 12 travellers</li>
+    <li>Uzbekistan · Germany · Switzerland</li>
+  </ul>
+
+  <!-- Bootstrap grid: 1 card per row on phones, 2 on tablets, 3 on desktop (same as my CSS grid) -->
+  <div class="container my-4">
+    <div class="row g-4">
+      <div class="col-12 col-md-6 col-xl-4">
+        <!-- h-100 keeps all cards the same height -->
+        <div class="card h-100">
+          <span class="badge position-absolute top-0 end-0 m-2 bg-warning text-dark">Best seller</span>
+          <div class="card-body">
+            <h3 class="card-title h5 text-success">🇺🇿 Uzbekistan</h3>
+            <p class="card-text">Registan Square in Samarkand, the old town of Bukhara and the walled city of Khiva.</p>
+            <p class="fw-bold">From 120 USD / person</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-xl-4">
+        <div class="card h-100">
+          <span class="badge position-absolute top-0 end-0 m-2 bg-warning text-dark">Popular</span>
+          <div class="card-body">
+            <h3 class="card-title h5 text-success">🇩🇪 Germany</h3>
+            <p class="card-text">Neuschwanstein Castle, Berlin's history and a cruise through the Rhine Valley.</p>
+            <p class="fw-bold">From 180 USD / person</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-xl-4">
+        <div class="card h-100">
+          <span class="badge position-absolute top-0 end-0 m-2 bg-warning text-dark">New</span>
+          <div class="card-body">
+            <h3 class="card-title h5 text-success">🇨🇭 Switzerland</h3>
+            <p class="card-text">The Matterhorn in Zermatt, Lake Lucerne and a train ride through the Alps.</p>
+            <p class="fw-bold">From 250 USD / person</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2026 XJ Travel</footer>
+  <!-- Bundle includes Popper, needed for the burger menu -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

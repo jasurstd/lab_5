@@ -1,0 +1,212 @@
+/* ===== XJ Travel – one stylesheet for all pages ===== */
+/* Brand colours live here, so I can change the whole look in one place */
+:root {
+  --green: #1B5E3B;
+  --green-dark: #14452B;
+  --green-light: #E8F3EC;
+  --gold: #E0A526;
+  --gold-dark: #9A6B00;
+  --cream: #FBF6EA;
+}
+
+/* border-box so padding never makes things wider than I set */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding-top: 72px;              /* header height, so content is not hidden */
+  font-family: "DM Sans", Arial, Helvetica, sans-serif;
+  color: #26332b;
+  background: var(--cream);
+  line-height: 1.6;
+}
+h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; }
+
+/* My signature: a gold zig-zag "tile" strip inspired by Silk Road patterns */
+header::after, .navbar::after, footer::before, .form-box::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 10px;
+  background-color: var(--green-dark);
+  background-image:
+    linear-gradient(135deg, var(--gold) 25%, transparent 25%),
+    linear-gradient(225deg, var(--gold) 25%, transparent 25%);
+  background-size: 20px 20px;
+}
+
+/* ---------- Header (fixed) ---------- */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 72px;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  background: var(--green);
+}
+/* strip hangs just below the header */
+header::after, .navbar::after { bottom: -10px; }
+.logo { color: #fff; font-family: "Playfair Display", Georgia, serif; font-size: 1.5rem; font-weight: bold; text-decoration: none; }
+.logo span { color: var(--gold); }
+
+header nav { display: flex; height: 100%; }
+header nav a {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  text-decoration: none;
+  border-bottom: 4px solid transparent;
+}
+/* LVHA order: Link, Visited, Hover, Active */
+header nav a:link, header nav a:visited { color: #fff; }
+header nav a:hover { background: var(--gold); color: var(--green-dark); }
+header nav a:active { background: #c58d12; }
+header nav a.current { border-bottom-color: var(--gold); }
+
+/* ---------- Hero ---------- */
+/* .hero-bg is the same look for the Bootstrap page */
+#hero, .hero-bg {
+  position: relative;
+  overflow: hidden;
+  padding: 72px 16px 64px;
+  color: #fff;
+  text-align: center;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(224, 165, 38, 0.35), transparent 40%),
+    linear-gradient(135deg, var(--green-dark), var(--green));
+}
+#hero::before, .hero-bg::before {          /* faint diamond pattern */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.06) 75%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.06) 75%);
+  background-size: 56px 56px;
+  background-position: 0 0, 28px 28px;
+  pointer-events: none;                    /* so it never blocks clicks on the button */
+}
+#hero > *, .hero-bg > * { position: relative; }   /* keeps text above the pattern */
+#hero h1 { margin: 0 0 8px; font-size: 2.2rem; }
+#hero p { margin: 0 0 24px; }
+.kicker { display: block; font-family: "Caveat", cursive; font-size: 1.7rem; color: var(--gold); }
+
+/* flags row, with a little plane drawn between them */
+.route { display: flex; justify-content: center; align-items: center; gap: 12px; font-size: 1.8rem; }
+.route span + span::before { content: "✈"; margin-right: 12px; font-size: 1.1rem; color: var(--gold); }
+
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border: 0;
+  border-radius: 999px;                    /* pill shape */
+  background: var(--gold);
+  color: var(--green-dark);
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.btn:active { transform: scale(0.95); }    /* little "press" effect */
+
+.perks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin: 0; padding: 14px 16px; list-style: none; background: var(--green-dark); color: #fff; font-size: 0.95rem; }
+.perks li::before { content: "✓ "; color: var(--gold); font-weight: bold; }
+
+/* ---------- Cards (mobile first) ---------- */
+.section-title { text-align: center; color: var(--green-dark); font-size: 1.9rem; margin: 40px 16px 4px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;          /* phones: 1 per row */
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+  counter-reset: tour;                 /* start counting cards from 0 */
+}
+.card {
+  position: relative;                  /* containing block for the badge */
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e6dcc3;
+  border-top: 6px solid var(--green);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover { transform: translateY(-8px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); }
+.card h3 { margin-top: 0; color: var(--green); }
+.cards .card::before {                 /* big 01 / 02 / 03 numbers */
+  counter-increment: tour;
+  content: "0" counter(tour);
+  display: block;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: rgba(224, 165, 38, 0.55);
+}
+.badge {                               /* passport-stamp style badge */
+  position: absolute;
+  top: 14px; right: 14px;
+  padding: 5px 10px;
+  border: 2px dashed var(--gold-dark);
+  border-radius: 6px;
+  color: var(--gold-dark);
+  font-size: 0.72rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(8deg);             /* tilted like a real stamp */
+}
+.price { font-weight: bold; color: var(--green-dark); }
+
+/* Tablet: 2 columns, desktop: 3 columns */
+@media (min-width: 768px)  { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1200px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+
+footer { position: relative; text-align: center; padding: 28px 20px 20px; background: var(--green-dark); color: #fff; margin-top: 32px; }
+footer::before { top: 0; }
+
+/* ---------- Booking form (boarding-pass look) ---------- */
+.form-box {
+  position: relative;
+  max-width: 520px;
+  margin: 24px auto;
+  padding: 34px 24px 24px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e6dcc3;
+  border-radius: 14px;
+}
+.form-box::before { top: 0; }
+.form-box h1 { margin: 0; color: var(--green-dark); }
+label { display: block; margin: 16px 0 6px; font-weight: bold; }
+label.required::after { content: " *"; color: red; }   /* star made by CSS */
+input, select {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #cfc3a3;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+/* custom focus ring instead of the default browser outline */
+input:focus, select:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(27, 94, 59, 0.25); }
+input.invalid { border-color: red; background: #fff0f0; }   /* class is added by main.js */
+#total { margin: 20px 0; padding: 12px; background: var(--green-light); border: 2px dashed var(--green); border-radius: 6px; font-weight: bold; color: var(--green-dark); }
+.message { margin-top: 16px; padding: 12px; border-radius: 6px; }
+.message.error   { background: #fdeaea; color: #b00020; border: 1px solid red; }
+.message.success { background: #e6f6ea; color: #14612b; border: 1px solid #2e9e4f; }
+.form-box .btn { width: 100%; margin-top: 8px; }
+
+/* ---------- Part C: Bootstrap page only needs the brand colours ---------- */
+.bg-brand { background: var(--green); }
+.navbar .nav-link:hover { background: var(--gold); color: var(--green-dark); }
+.navbar .nav-link.active { border-bottom: 4px solid var(--gold); }
+.btn-brand { background: var(--gold); color: var(--green-dark); font-weight: bold; border-radius: 999px; }
+.btn-brand:active { transform: scale(0.95); }
